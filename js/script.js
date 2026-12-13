@@ -11,11 +11,68 @@ function updateChrome() {
 window.addEventListener("scroll", updateChrome);
 updateChrome();
 
+const themeToggle = document.querySelector("[data-theme-toggle]");
+const themeQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+function getStoredTheme() {
+  try {
+    return localStorage.getItem("bee-cakes-theme");
+  } catch (error) {
+    return null;
+  }
+}
+
+function applyTheme(theme, persist = false) {
+  document.documentElement.setAttribute("data-theme", theme);
+  if (persist) {
+    try {
+      localStorage.setItem("bee-cakes-theme", theme);
+    } catch (error) {
+      /* Storage can be unavailable in private browsing. */
+    }
+  }
+  if (!themeToggle) return;
+  const isDark = theme === "dark";
+  const label = isDark ? "Switch to light theme" : "Switch to dark theme";
+  themeToggle.setAttribute("aria-label", label);
+  themeToggle.setAttribute("aria-pressed", String(isDark));
+  themeToggle.setAttribute("title", label);
+}
+
+if (themeToggle) {
+  const initialTheme =
+    document.documentElement.getAttribute("data-theme") === "dark"
+      ? "dark"
+      : "light";
+  applyTheme(initialTheme);
+
+  themeToggle.addEventListener("click", () => {
+    const isDark =
+      document.documentElement.getAttribute("data-theme") === "dark";
+    applyTheme(isDark ? "light" : "dark", true);
+  });
+
+  const syncWithSystem = (event) => {
+    if (getStoredTheme()) return;
+    applyTheme(event.matches ? "dark" : "light");
+  };
+
+  if (typeof themeQuery.addEventListener === "function") {
+    themeQuery.addEventListener("change", syncWithSystem);
+  } else if (typeof themeQuery.addListener === "function") {
+    themeQuery.addListener(syncWithSystem);
+  }
+}
+
 if (navToggle && navMenu) {
   navToggle.addEventListener("click", () => {
     const open = navMenu.classList.toggle("is-open");
     navToggle.classList.toggle("is-open", open);
     navToggle.setAttribute("aria-expanded", String(open));
+    navToggle.setAttribute(
+      "aria-label",
+      open ? "Close navigation menu" : "Open navigation menu",
+    );
     document.body.classList.toggle("nav-open", open);
   });
 
@@ -24,6 +81,7 @@ if (navToggle && navMenu) {
       navMenu.classList.remove("is-open");
       navToggle.classList.remove("is-open");
       navToggle.setAttribute("aria-expanded", "false");
+      navToggle.setAttribute("aria-label", "Open navigation menu");
       document.body.classList.remove("nav-open");
     });
   });
@@ -70,7 +128,8 @@ function closeLightbox() {
   if (!lightbox || !lightboxImage) return;
   lightbox.classList.remove("open");
   lightbox.setAttribute("aria-hidden", "true");
-  lightboxImage.src = "";
+  lightbox.setAttribute("inert", "");
+  lightboxImage.removeAttribute("src");
   lightboxImage.alt = "";
 }
 
@@ -84,6 +143,7 @@ document.querySelectorAll("[data-lightbox]").forEach((item) => {
       : item.dataset.caption || "Cake preview";
     lightboxCaption.textContent = item.dataset.caption || "";
     lightbox.classList.add("open");
+    lightbox.removeAttribute("inert");
     lightbox.setAttribute("aria-hidden", "false");
   });
 });
@@ -173,16 +233,20 @@ if (contactForm) {
     (async () => {
       try {
         // Endpoint should be provided by `js/config.js` as `window.FORMSPREE_ENDPOINT`.
-        const endpoint = (typeof window !== 'undefined' && window.FORMSPREE_ENDPOINT) || 'https://formspree.io/f/your-id';
-        if (!endpoint || endpoint.includes('your-id')) {
-          console.warn('Formspree endpoint is not configured. See js/config.example.js or .env.example.');
+        const endpoint =
+          (typeof window !== "undefined" && window.FORMSPREE_ENDPOINT) ||
+          "https://formspree.io/f/your-id";
+        if (!endpoint || endpoint.includes("your-id")) {
+          console.warn(
+            "Formspree endpoint is not configured. See js/config.example.js or .env.example.",
+          );
         }
 
         const formData = new FormData(contactForm);
         const resp = await fetch(endpoint, {
-          method: 'POST',
+          method: "POST",
           body: formData,
-          headers: { Accept: 'application/json' },
+          headers: { Accept: "application/json" },
         });
 
         if (resp.ok) {
@@ -193,11 +257,12 @@ if (contactForm) {
               "Thank you. Your cake inquiry is ready for Bee Cakes to review.";
         } else {
           const data = await resp.json().catch(() => ({}));
-          throw new Error(data.error || 'Submission failed.');
+          throw new Error(data.error || "Submission failed.");
         }
       } catch (err) {
-        if (success) success.textContent = "Sorry — something went wrong. Try again.";
-        console.error('Contact submit error:', err);
+        if (success)
+          success.textContent = "Sorry — something went wrong. Try again.";
+        console.error("Contact submit error:", err);
       } finally {
         if (submitBtn) submitBtn.disabled = false;
       }

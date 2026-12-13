@@ -4,40 +4,118 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
+      name="theme-color"
+      content="#fbf6ee"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#15100e"
+      media="(prefers-color-scheme: dark)"
+    />
+    <meta
       name="description"
       content="Browse Bee Cakes custom cake menu, including birthday cakes, wedding cakes, cupcakes, anniversary cakes, kids’ theme cakes, and special cakes."
     />
     <title>Bee Cakes Menu | Birthday, Wedding and Custom Cakes</title>
     <link rel="icon" type="image/png" href="../assets/Bee.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        var saved = null;
+        try {
+          saved = localStorage.getItem("bee-cakes-theme");
+        } catch (error) {}
+        var theme =
+          saved ||
+          (window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+        document.documentElement.classList.add("js");
+      })();
+    </script>
     <link rel="stylesheet" href="../css/style.css" />
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header" data-header>
       <nav class="navbar container" aria-label="Main navigation">
         <a class="logo" href="../index.html">
-          <img src="../assets/Bee.png" alt="" aria-hidden="true" />
-          <span>Bee Cakes</span> </a
-        ><button
-          class="nav-toggle"
-          type="button"
-          aria-label="Open navigation menu"
-          aria-expanded="false"
-          data-nav-toggle
-        >
-          <span></span><span></span><span></span>
-        </button>
+          <img
+            src="../assets/Bee.png"
+            alt=""
+            aria-hidden="true"
+            width="46"
+            height="46"
+          />
+          <span>Bee Cakes</span>
+        </a>
         <ul class="nav-links" data-nav-menu>
           <li><a href="../index.html">Home</a></li>
           <li><a href="about.html">About</a></li>
-          <li><a class="active" href="menu.html">Menu</a></li>
+          <li>
+            <a class="active" aria-current="page" href="menu.html">Menu</a>
+          </li>
           <li><a href="gallery.html">Gallery</a></li>
           <li><a href="services.html">Services</a></li>
           <li><a href="testimonials.html">Testimonials</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
+        <div class="nav-actions">
+          <button
+            class="theme-toggle"
+            type="button"
+            data-theme-toggle
+            aria-label="Switch to dark theme"
+            aria-pressed="false"
+          >
+            <svg
+              class="icon-moon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+            </svg>
+            <svg
+              class="icon-sun"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"
+              />
+            </svg>
+          </button>
+          <button
+            class="nav-toggle"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            data-nav-toggle
+          >
+            <span></span><span></span><span></span>
+          </button>
+        </div>
       </nav>
     </header>
-    <main>
+    <main id="main">
       <section class="page-hero">
         <div class="container reveal">
           <p class="eyebrow">Our Menu</p>
@@ -52,6 +130,8 @@
         <div class="container cards big">
           <article class="cake-card reveal">
             <img
+              loading="lazy"
+              decoding="async"
               src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=700&q=80"
               alt="Birthday cake with candles"
             />
@@ -66,6 +146,8 @@
           </article>
           <article class="cake-card reveal">
             <img
+              loading="lazy"
+              decoding="async"
               src="https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=700&q=80"
               alt="Tiered wedding cake with floral decoration"
             />
@@ -79,6 +161,8 @@
           </article>
           <article class="cake-card reveal">
             <img
+              loading="lazy"
+              decoding="async"
               src="https://images.unsplash.com/photo-1614707267537-b85aaf00c4b7?auto=format&fit=crop&w=700&q=80"
               alt="Cupcakes with piped frosting"
             />
@@ -90,6 +174,8 @@
           </article>
           <article class="cake-card reveal">
             <img
+              loading="lazy"
+              decoding="async"
               src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=700&q=80"
               alt="Decorated celebration cake with fruit"
             />
@@ -103,6 +189,8 @@
           </article>
           <article class="cake-card reveal">
             <img
+              loading="lazy"
+              decoding="async"
               src="https://images.unsplash.com/photo-1562777717-dc6984f65a63?auto=format&fit=crop&w=700&q=80"
               alt="Colorful cake slices and party treats"
             />
@@ -117,6 +205,8 @@
           </article>
           <article class="cake-card reveal">
             <img
+              loading="lazy"
+              decoding="async"
               src="https://images.unsplash.com/photo-1607478900766-efe13248b125?auto=format&fit=crop&w=700&q=80"
               alt="Special decorated dessert cake"
             />

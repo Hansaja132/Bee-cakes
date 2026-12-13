@@ -1,6 +1,6 @@
 # Bee Cakes
 
-Bee Cakes is a multi-page bakery website for custom cakes, cupcakes, and celebration desserts. The design follows the pastel palette in the Bee Cakes logo, with lavender, butter yellow, sky blue, mint, coral, and warm cocoa accents used throughout the UI.
+Bee Cakes is a multi-page bakery website for custom cakes, cupcakes, and celebration desserts. The interface uses a warm ivory and cocoa base with honey and blush accents from the Bee Cakes logo, Fraunces display type, and DM Sans body text. It supports both light and dark themes.
 
 ## What’s Inside
 
@@ -15,16 +15,20 @@ Bee Cakes is a multi-page bakery website for custom cakes, cupcakes, and celebra
 ## Features
 
 - Responsive navigation with a mobile menu
-- Shared visual theme across all pages
+- Light and dark themes, following the system preference by default with a
+  persisted toggle in the header
+- Shared visual theme and design tokens across all pages
 - Cake gallery with lightbox previews
 - Testimonials slider
 - Contact form validation and submission hook
 - Back-to-top button for longer pages
+- Lazy-loaded content imagery
 
 ## Project Structure
 
-- `css/style.css` contains the full site design system and layout styles
-- `js/script.js` handles navigation, animations, gallery lightbox, slider behavior, and form validation
+- `css/style.css` contains the full design system (light/dark tokens, typography, layout, components)
+- `js/script.js` handles the theme toggle, navigation, animations, gallery lightbox, slider behavior, and form validation
+- The theme choice is stored in `localStorage` under `bee-cakes-theme`
 - `js/config.js` can be used to set the Formspree endpoint for the contact form
 - `assets/Bee.png` is the brand logo and favicon
 
